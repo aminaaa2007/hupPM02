@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Новая заявка</h1></div>
+{% if created %}
+<div class="success">
+  <strong>Заявка принята.</strong>
+  Клиент: {{ created.request.customer_name }}, модель {{ created.request.model_code }}.
+  Срок выполнения: <b>{{ created.deadline.strftime('%d.%m.%Y %H:%M') }}</b>,
+  стоимость: <b>{{ created.cost | money }}</b>
+</div>
+{% endif %}
+{% if errors %}
+<div class="errors"><strong>Заявка не принята.</strong> Исправьте поля, отмеченные красным:
+  {% for c in errors %}<span class="badge reason">{{ c }}</span>{% endfor %}</div>
+{% endif %}
+<section class="panel form-panel">
+<form method="post" novalidate>
+  <div class="grid">
+    <label class="{{ 'err' if 'NAME' in errors }}">Клиент
+      <input name="customer_name" value="{{ values.customer_name }}" placeholder="Иванов Пётр Сергеевич">
+      {% if 'NAME' in errors %}<small>Укажите имя без цифр</small>{% endif %}</label>
+    <label class="{{ 'err' if 'PHONE' in errors }}">Телефон
+      <input name="phone" value="{{ values.phone }}" placeholder="+7 (900) 000-00-00">
+      {% if 'PHONE' in errors %}<small>Нужно 10 цифр номера, например +7 (900) 000-00-00</small>{% endif %}</label>
+    <label class="{{ 'err' if 'EMAIL' in errors }}">Email
+      <input name="email" value="{{ values.email }}" placeholder="name@example.com">
+      {% if 'EMAIL' in errors %}<small>Некорректный адрес электронной почты</small>{% endif %}</label>
+    <label class="{{ 'err' if 'MODEL' in errors }}">Модель техники
+      <select name="model_code">
+        <option value="">— выберите —</option>
+        {% for m in models %}<option value="{{ m.model_code }}" {{ 'selected' if m.model_code == values.model_code }}>{{ m.model_code }} · {{ m.title }}</option>{% endfor %}
+      </select>
+      {% if 'MODEL' in errors %}<small>Выберите модель из списка</small>{% endif %}</label>
+    <label class="{{ 'err' if 'PRIORITY' in errors }}">Приоритет
+      <select name="priority">
+        {% for code, title in priority_titles.items() %}<option value="{{ code }}" {{ 'selected' if code == values.priority }}>{{ title }}</option>{% endfor %}
+      </select></label>
+    <label class="full {{ 'err' if 'PROBLEM' in errors }}">Описание неисправности
+      <textarea name="problem" rows="3" placeholder="Что случилось с техникой">{{ values.problem }}</textarea>
+      {% if 'PROBLEM' in errors %}<small>Опишите неисправность (не короче 5 символов)</small>{% endif %}</label>
+  </div>
+  <button class="btn" type="submit">Создать заявку</button>
+</form>
+</section>
+{% endblock %}

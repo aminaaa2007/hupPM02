@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Отклонённые{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Отклонённые заявки</h1></div>
+<section class="panel flush">
+  <table class="wide">
+    <thead><tr><th>№</th><th>Источник</th><th>Номер</th><th>Причины отклонения</th><th>Получена</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.reject_id }}</td><td><span class="src">{{ r.source }}</span></td>
+        <td>{{ r.external_id or '—' }}</td>
+        <td>{% for c in r.reason_list %}<span class="badge reason" title="{{ reason_titles.get(c, c) }}">{{ c }}</span> {% endfor %}
+          <span class="muted">{% for c in r.reason_list %}{{ reason_titles.get(c, c) }}{{ ', ' if not loop.last }}{% endfor %}</span></td>
+        <td>{{ r.received_at }}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">Отклонённых заявок нет</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<p class="note">Всего отклонено: {{ rows | length }}</p>
+{% endblock %}

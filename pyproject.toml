@@ -1,0 +1,12 @@
+[project]
+name = "intake_hub"
+version = "1.0.0"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["intake_hub"]
+omit = ["intake_hub/__main__.py"]

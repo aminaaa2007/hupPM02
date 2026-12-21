@@ -1,0 +1,6 @@
+flask
+requests
+pytest
+coverage
+flake8
+playwright

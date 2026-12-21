@@ -1,0 +1,77 @@
+{
+  "tests_passed": 89,
+  "tests_failed": 0,
+  "coverage_percent": 100.0,
+  "loc_method": "строки без пустых и без комментариев (докстринги включены)",
+  "loc_by_module": {
+    "intake_hub/__init__.py": 5,
+    "intake_hub/__main__.py": 5,
+    "intake_hub/cli.py": 104,
+    "intake_hub/config.py": 23,
+    "intake_hub/models.py": 43,
+    "intake_hub/pipeline.py": 84,
+    "intake_hub/pricing.py": 61,
+    "intake_hub/report.py": 81,
+    "intake_hub/sla.py": 42,
+    "intake_hub/sources/__init__.py": 4,
+    "intake_hub/sources/csv_source.py": 36,
+    "intake_hub/sources/http_source.py": 89,
+    "intake_hub/storage.py": 204,
+    "intake_hub/validation.py": 81,
+    "intake_hub/web.py": 96,
+    "tools/build_facts.py": 105,
+    "tools/fake_portal.py": 72,
+    "tools/make_screenshots.py": 165,
+    "tests/conftest.py": 51,
+    "tests/test_cli.py": 54,
+    "tests/test_csv_source.py": 28,
+    "tests/test_http_source.py": 59,
+    "tests/test_pipeline.py": 48,
+    "tests/test_pricing.py": 22,
+    "tests/test_report.py": 35,
+    "tests/test_sla.py": 33,
+    "tests/test_storage.py": 78,
+    "tests/test_validation.py": 53,
+    "tests/test_web.py": 65
+  },
+  "loc_package_total": 958,
+  "loc_tests_total": 526,
+  "loc_tools_total": 342,
+  "price_items": 12,
+  "run": {
+    "received": 65,
+    "per_source": {
+      "csv": 40,
+      "portal": 25
+    },
+    "accepted": 54,
+    "rejected": 9,
+    "duplicates": 2,
+    "total_cost": 211575.0,
+    "reject_reasons": {
+      "DATE": 1,
+      "EMAIL": 2,
+      "MODEL": 1,
+      "NAME": 1,
+      "PHONE": 3,
+      "PRIORITY": 1,
+      "PROBLEM": 1
+    },
+    "by_priority": {
+      "high": {
+        "count": 15,
+        "cost": 59625.0
+      },
+      "normal": {
+        "count": 31,
+        "cost": 110400.0
+      },
+      "urgent": {
+        "count": 8,
+        "cost": 41550.0
+      }
+    },
+    "run_seconds": 0.656,
+    "pipeline_seconds": 0.185
+  }
+}

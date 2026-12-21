@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Заявки{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Заявки</h1>
+  <form method="get" class="filters">
+    <label>Статус
+      <select name="status">
+        <option value="">все</option>
+        {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+      </select></label>
+    <label>Источник
+      <select name="source">
+        <option value="">все</option>
+        {% for s in ['csv', 'portal', 'web'] %}<option value="{{ s }}" {{ 'selected' if s == source }}>{{ s }}</option>{% endfor %}
+      </select></label>
+    <button class="btn" type="submit">Применить</button>
+  </form>
+</div>
+<section class="panel flush">
+  <table class="wide">
+    <thead><tr><th>№</th><th>Источник</th><th>Номер</th><th>Клиент</th><th>Модель</th>
+      <th>Приоритет</th><th>Срок</th><th class="num">Стоимость</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.request_id }}</td><td><span class="src">{{ r.source }}</span></td>
+        <td>{{ r.external_id }}</td><td>{{ r.customer_name }}</td><td>{{ r.model_code }}</td>
+        <td><span class="badge p-{{ r.priority }}">{{ priority_titles[r.priority] }}</span></td>
+        <td>{{ r.deadline[:16] }}</td><td class="num">{{ r.cost | money }}</td>
+        <td><span class="status s-{{ r.status }}">{{ r.status }}</span></td></tr>
+    {% else %}<tr><td colspan="9" class="empty">Заявок нет</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<p class="note">Показано заявок: {{ rows | length }}</p>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Сводка{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Сводка по заявкам</h1>
+  <form method="post" action="{{ url_for('import_requests') }}">
+    <button class="btn" type="submit">Запустить импорт</button>
+  </form>
+</div>
+<section class="cards">
+  <div class="card ok"><div class="card-label">Принято</div>
+    <div class="card-value">{{ summary.accepted }}</div></div>
+  <div class="card bad"><div class="card-label">Отклонено</div>
+    <div class="card-value">{{ summary.rejected }}</div></div>
+  <div class="card warn"><div class="card-label">Дубликаты</div>
+    <div class="card-value">{{ summary.duplicates }}</div></div>
+  <div class="card info"><div class="card-label">Сумма</div>
+    <div class="card-value money">{{ summary.total_cost | money }}</div></div>
+</section>
+<div class="two-col">
+  <div class="stack">
+    <section class="panel">
+      <h2>По приоритетам</h2>
+      <table class="compact">
+        <thead><tr><th>Приоритет</th><th class="num">Заявок</th><th class="num">Стоимость</th></tr></thead>
+        <tbody>
+        {% for row in summary.by_priority %}
+          <tr><td><span class="badge p-{{ row.priority }}">{{ priority_titles[row.priority] }}</span></td>
+              <td class="num">{{ row.count }}</td><td class="num">{{ row.cost | money }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>По источникам</h2>
+      <table class="compact">
+        <thead><tr><th>Источник</th><th class="num">Заявок</th></tr></thead>
+        <tbody>
+        {% for name, count in summary.by_source.items() %}
+          <tr><td><span class="src">{{ name }}</span></td><td class="num">{{ count }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Причины отклонения</h2>
+    <table class="compact">
+      <thead><tr><th>Причина</th><th class="num">Случаев</th></tr></thead>
+      <tbody>
+      {% for code, count in summary.reasons.items() %}
+        <tr><td><span class="code">{{ code }}</span> {{ reason_titles.get(code, code) }}</td>
+            <td class="num">{{ count }}</td></tr>
+      {% else %}<tr><td>нет</td><td></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}
